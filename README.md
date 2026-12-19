@@ -54,6 +54,26 @@ Press Ctrl+C to stop. Every server finishes its in-flight requests first, then t
 
 Each example's header comment ends with a **Try:** block that lists the exact commands for that example. Search the file for `[17]`, `[49]`, and so on to jump straight to it.
 
+## Bun 1.5.0 examples
+
+Run [the Bun 1.5.0 examples](allblue-1.5.0.ts) with Bun 1.5.0 or newer. They run their checks and exit. The HTTP example opens a loopback listener on a port chosen by the OS and closes it after the request.
+
+```bash
+bun run ./allblue-1.5.0.ts
+bun run ./allblue-1.5.0.ts serve modules
+```
+
+| Name | What it exercises |
+|---|---|
+| `serve` | Reads the response headers while the first body chunk is pending and reports the server's development mode. |
+| `archive` | Creates a patch with `Bun.diff`, puts it in a ZIP with `Bun.Archive`, and applies the patch read back from the archive. |
+| `promises` | Keeps object keys in results from `Promise.allKeyed()` and `Promise.allSettledKeyed()`. |
+| `modules` | Finds two local handlers with `import.meta.glob()` and loads one on demand. |
+| `postgres` | Loads CSV with `COPY` and checks that cancelling a queued insert leaves a temporary table unchanged. The `COPY` and cancellation APIs were introduced in Bun 1.4.4. |
+| `redis` | Reads a hash field as a `Buffer` with `hget(..., { buffer: true })`. |
+
+Set `BUN_DEMO_PG_URL` and `BUN_DEMO_REDIS_URL` to connect to test services. With those variables absent, the other examples run on their own. The PostgreSQL table lasts for the connection, and the Redis example uses a temporary unique key. [Bun 1.5.0 release notes](https://bun.com/blog/release-notes/bun-v1.5.0)
+
 ## Choosing what to run
 
 ```bash
